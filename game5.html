@@ -39,22 +39,22 @@
 	
 				<div class="GameCode">
 					<a href="Image/Game5/TowerCapture.png" target="_blank">
-						<img src="Image/Game5/TowerCapture.png" alt="Hex Pathfinding"></a>
+						<img src="Image/Game5/TowerCapture.png" alt="Tower Capture"></a>
 				</div>	
 							
 				<div class="GameCode">
 					<a href="Image/Game5/TotemPickup.png" target="_blank">
-						<img src="Image/Game5/TotemPickup.png" alt="Hex Pathfinding"></a>
+						<img src="Image/Game5/TotemPickup.png" alt="Totem Protection"></a>
 				</div>
 						
 				<div class="GameCode">
 					<a href="Image/Game5/AllyFollow.png" target="_blank">
-						<img src="Image/Game5/AllyFollow.png" alt="Hex Pathfinding"></a>
+						<img src="Image/Game5/AllyFollow.png" alt="Ally Follow System"></a>
 				</div>
 						
 				<div class="GameCode">
 					<a href="Image/Game5/MarketPurchase.png" target="_blank">
-						<img src="Image/Game5/MarketPurchase.png" alt="Hex Pathfinding"></a>
+						<img src="Image/Game5/MarketPurchase.png" alt="Market Purchase"></a>
 				</div>				
 	        </div>
 
@@ -72,6 +72,89 @@
 				</p>	
             </div>
         </div>
+
+        <div class="Issues">
+            <div class="gameCodeImg">
+                <a href="Image/Game5/HexGridMovement.png" target="_blank">
+						<img src="Image/Game5/HexGridMovement.png" alt="Hex Grid Movement"></a>
+            </div>
+
+            <div>
+                <h2>Challenging</h2>
+                <h4>1. Hex Grid Movement</h4>
+                <p>My first challenge, and the biggest one throughout development, was getting characters to move correctly on a hex grid. 
+					Even with Unity’s built-in Tile Grid, I still had to work out each hex tile’s six neighbours to find a valid route to 
+					the destination.
+				</p>
+
+                <h4>Solution</h4>
+                <p>
+					I used the interactive examples in <b>Red Blob Games’ Hexagonal Grids</b> 
+					guide to understand why neighbouring coordinates differ between odd and even rows. 
+					I wrote a separate set of offsets for each row type so the game could find all 
+					six neighbours and use them for pathfinding. Once I got hex-grid movement working, 
+					I felt like I could finally start Isletonia project for real.
+				</p>
+            </div>
+        </div>
+
+        <div class="Issues">
+            <div class="gameCodeImg">
+                <a href="Image/Game5/CodeOrganisation.png" target="_blank">
+						<img src="Image/Game5/CodeOrganisation.png" alt="Code Organisation"></a>
+            </div>
+
+            <div>
+                <h4>2. Code Organisation</h4>
+                <p>
+					As the game grew, some scripts took on more responsibilities than I had planned. The AI, for example, 
+					had to manage turns, decide what to do next, find routes and carry out actions. 
+					With those responsibilities grouped together, changing one behaviour meant tracing through the code to see 
+					what else might be affected.
+				</p>
+
+                <h4>Solution</h4>
+                <p>
+					I separated the AI into parts with clear responsibilities. AIManager coordinates turns, 
+					AIDesireAction decides what the AI should do, AIExecuteAction carries out those decisions, 
+					and AIPathPlanner handles route planning. When I need to change a behaviour, 
+					I know which part of the code to look at first.
+				</p>
+            </div>
+        </div>
+
+        <div class="Issues">
+            <div class="gameCodeImg">
+                <a href="Image/Game5/AIBehaviour.png" target="_blank">
+						<img src="Image/Game5/AIBehaviour.png" alt="AI Behaviour"></a>
+            </div>
+
+            <div>
+                <h4>3. AI Behaviour</h4>
+                <p>
+					This was my first time building game AI. I knew the game allowed players to gather resources, capture towers and attack.
+					But when I asked myself, “If the AI were a player, what would it do this turn?”, several choices seemed reasonable, 
+					and I didn’t know which one it should prioritise.
+				</p>
+
+                <h4>Solution</h4>
+                <p>
+					I read several articles about game AI, and the one that helped me most was 
+					<b>James Randall’s Teaching a Computer to Play 4X: How the Annhexation AI Works.</b>
+						It helped me think about what a player wants to achieve first, 
+					then what they can do this turn to move towards that goal.
+
+					I applied that idea in Isletonia. Each AI faction chooses an opening plan once, 
+					either gathering resources or capturing a tower, and carries that plan across turns. 
+					If Goblins capture one of its towers, the AI remembers which tower it lost and prioritises 
+					retaking it once it has enough troops. That gave me a way to decide what the AI should do each turn based on what 
+					it’s trying to achieve.
+				</p>
+				
+            </div>
+        </div>
+    </div><!-- #wrapper -->
+</body>
     </div>
 </body>
 </html>
