@@ -199,6 +199,7 @@ p {
 
 .ChallengeSection {
     margin: 100px 50px 0;
+    padding-bottom: 50px;
 }
 
 .ChallengeSection > h2 {
@@ -215,6 +216,8 @@ p {
 }
 
 .ChallengeSection > .Issues .gameCodeImg img {
+	height: auto;
+    max-height: 550px;
     display: block;
     margin-top: 0;
 }
