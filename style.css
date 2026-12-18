@@ -215,9 +215,12 @@ p {
     margin-top: 10px;
 }
 
-.ChallengeSection > .Issues .gameCodeImg img {
-	height: auto;
+.ChallengeSection > .Issues .gameCodeImg {
+    height: auto;
     max-height: 550px;
+}
+
+.ChallengeSection > .Issues .gameCodeImg img {
     display: block;
     margin-top: 0;
 }
